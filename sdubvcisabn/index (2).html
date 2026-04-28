@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LS Orçamentos PRO v8</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f1f5f9}
+.header{background:#0f172a;color:#fff;padding:16px;text-align:center;font-weight:bold}
+.container{padding:15px;max-width:540px;margin:auto}
+.card{background:#fff;padding:15px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,select{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #ddd}
+button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold}
+.save{background:#f59e0b}
+.whats{background:#22c55e}
+.toggle{background:#111827}
+.preco{font-size:22px;font-weight:bold;color:#16a34a}
+.small{font-size:12px;color:#666}
+hr{border:0;border-top:1px solid #eee}
+</style>
+</head>
+
+<body>
+
+<div class="header">LS ORÇAMENTOS PRO v8</div>
+
+<div class="container">
+
+<!-- CLIENTE -->
+<div class="card">
+
+<select id="clientes"></select>
+<input id="cliente" placeholder="Nome do cliente">
+
+<select id="servico">
+
+<optgroup label="🧱 ALVENARIA">
+<option value="50">Tijolo cerâmico</option>
+<option value="60">Bloco de concreto</option>
+<option value="70">Estrutural simples</option>
+<option value="25">Vergas e contravergas</option>
+</optgroup>
+
+<optgroup label="🧱 REVESTIMENTOS">
+<option value="6">Chapisco</option>
+<option value="18">Emboço</option>
+<option value="30">Reboco interno</option>
+<option value="40">Reboco externo</option>
+<option value="35">Massa única</option>
+</optgroup>
+
+<optgroup label="🧱 PISOS">
+<option value="20">Contra piso</option>
+<option value="25">Piso cerâmico</option>
+<option value="45">Piso porcelanato</option>
+<option value="8">Rodapé</option>
+</optgroup>
+
+<optgroup label="🎨 PINTURA">
+<option value="12">Pintura interna</option>
+<option value="18">Pintura externa</option>
+<option value="20">Textura / grafiato</option>
+</optgroup>
+
+<optgroup label="⚡ ELÉTRICA">
+<option value="60">Ponto elétrico</option>
+<option value="40">Tomada / interruptor</option>
+<option value="150">Quadro elétrico</option>
+</optgroup>
+
+<optgroup label="🚰 HIDRÁULICA">
+<option value="80">Ponto água/esgoto</option>
+<option value="400">Banheiro completo</option>
+<option value="150">Caixa d’água</option>
+</optgroup>
+
+<optgroup label="🏠 COBERTURA">
+<option value="60">Estrutura telhado</option>
+<option value="50">Telha cerâmica</option>
+<option value="40">Fibrocimento</option>
+<option value="35">Calhas e rufos</option>
+</optgroup>
+
+<optgroup label="🧱 PISOS DE CONCRETO">
+<option value="35">Até 5 cm</option>
+<option value="45">5–7 cm</option>
+<option value="60">Reforçado</option>
+<option value="80">Industrial</option>
+</optgroup>
+
+<optgroup label="🏗️ LAJES">
+<option value="80">Laje lajota</option>
+<option value="90">Laje EPS</option>
+</optgroup>
+
+</select>
+
+<input id="qtd" type="number" placeholder="Quantidade (m² ou unidade)">
+<input id="m2" type="number" value="1" placeholder="Multiplicador">
+<input id="mat" type="number" placeholder="Material">
+<input id="mao" type="number" placeholder="Mão de obra extra">
+<input id="out" type="number" placeholder="Outros custos">
+<input id="margem" type="number" value="30" placeholder="Margem %">
+
+</div>
+
+<!-- RESULTADO -->
+<div class="card">
+<p id="total">Custo: R$ 0,00</p>
+<p class="preco" id="final">Preço: R$ 0,00</p>
+</div>
+
+<button class="save" onclick="salvar()">Salvar orçamento</button>
+<button onclick="copiar()">Copiar</button>
+<button class="whats" onclick="whats()">WhatsApp</button>
+
+<button class="toggle" onclick="toggle()">📊 Tabela de referência</button>
+
+<!-- TABELA EXATA -->
+<div class="card" id="tab" style="display:none">
+<div class="small">
+
+<b>🧱 LS ORÇAMENTOS PRO – TABELA ATUALIZADA (CURITIBA/PR 2026)</b>
+
+<hr>
+
+<b>🧱 ALVENARIA</b><br>
+Assentamento de tijolo cerâmico — m² — R$ 50 – 85<br>
+Assentamento de bloco de concreto — m² — R$ 60 – 95<br>
+Alvenaria estrutural simples — m² — R$ 70 – 110<br>
+Vergas e contravergas — m — R$ 25 – 60<br>
+
+<hr>
+
+<b>🧱 REVESTIMENTOS</b><br>
+Chapisco — m² — R$ 6 – 12<br>
+Emboço — m² — R$ 18 – 35<br>
+Reboco interno — m² — R$ 30 – 55<br>
+Reboco externo — m² — R$ 40 – 70<br>
+Massa única — m² — R$ 35 – 65<br>
+
+<hr>
+
+<b>🧱 PISOS</b><br>
+Contra piso — m² — R$ 20 – 40<br>
+Piso cerâmico — m² — R$ 25 – 60<br>
+Piso porcelanato — m² — R$ 45 – 90<br>
+Rodapé — m — R$ 8 – 18<br>
+
+<hr>
+
+<b>🎨 PINTURA</b><br>
+Pintura interna — m² — R$ 12 – 30<br>
+Pintura externa — m² — R$ 18 – 45<br>
+Textura / grafiato — m² — R$ 20 – 50<br>
+
+<hr>
+
+<b>⚡ ELÉTRICA</b><br>
+Ponto elétrico — R$ 60 – 140<br>
+Tomada / interruptor — R$ 40 – 90<br>
+Quadro elétrico — R$ 150 – 400<br>
+
+<hr>
+
+<b>🚰 HIDRÁULICA</b><br>
+Ponto água/esgoto — R$ 80 – 200<br>
+Banheiro completo — R$ 400 – 900<br>
+Caixa d’água — R$ 150 – 350<br>
+
+<hr>
+
+<b>🏠 COBERTURA</b><br>
+Estrutura telhado — m² — R$ 60 – 130<br>
+Telha cerâmica — m² — R$ 50 – 110<br>
+Fibrocimento — m² — R$ 40 – 90<br>
+Calhas e rufos — m — R$ 35 – 90<br>
+
+<hr>
+
+<b>🧱 PISOS DE CONCRETO</b><br>
+Até 5 cm — m² — R$ 35 – 70<br>
+5–7 cm — m² — R$ 45 – 85<br>
+Reforçado — m² — R$ 60 – 110<br>
+Industrial — m² — R$ 80 – 150<br>
+
+<hr>
+
+<b>🏗️ LAJES</b><br>
+Laje lajota — m² — R$ 80 – 140<br>
+Laje EPS — m² — R$ 90 – 160<br>
+
+<hr>
+
+<b>📌 Observação técnica:</b><br>
+Os valores variam conforme espessura, complexidade e execução em obra.
+
+</div>
+</div>
+
+<!-- HISTÓRICO -->
+<div class="card">
+<b>Histórico</b>
+<div id="historico" class="small"></div>
+</div>
+
+</div>
+
+<script>
+
+let lista = JSON.parse(localStorage.getItem("orcamentos")||"[]");
+
+const clienteEl=document.getElementById("cliente");
+const servicoEl=document.getElementById("servico");
+const qtdEl=document.getElementById("qtd");
+const m2El=document.getElementById("m2");
+const matEl=document.getElementById("mat");
+const maoEl=document.getElementById("mao");
+const outEl=document.getElementById("out");
+const margemEl=document.getElementById("margem");
+const totalEl=document.getElementById("total");
+const finalEl=document.getElementById("final");
+
+function calcular(){
+
+let qtd=+qtdEl.value||0;
+let serv=+servicoEl.value||0;
+let m2=+m2El.value||1;
+let mat=+matEl.value||0;
+let mao=+maoEl.value||0;
+let out=+outEl.value||0;
+let margem=+margemEl.value||0;
+
+let maoObra = qtd * serv * m2;
+let total = maoObra + mat + mao + out;
+let final = total * (1 + margem/100);
+
+totalEl.innerText="Custo: R$ "+total.toFixed(2);
+finalEl.innerText="Preço: R$ "+final.toFixed(2);
+
+return {total,final};
+}
+
+function salvar(){
+let r=calcular();
+lista.push({cliente:clienteEl.value,servico:servicoEl.value,valor:r.final.toFixed(2)});
+localStorage.setItem("orcamentos",JSON.stringify(lista));
+renderHistorico();
+atualizarClientes();
+alert("Salvo!");
+}
+
+function renderHistorico(){
+let div=document.getElementById("historico");
+div.innerHTML="";
+lista.slice(-5).reverse().forEach(o=>{
+div.innerHTML+=`<p>${o.cliente} - ${o.servico} - R$ ${o.valor}</p>`;
+});
+}
+
+function atualizarClientes(){
+let select=document.getElementById("clientes");
+select.innerHTML="<option>Selecionar cliente</option>";
+[...new Set(lista.map(o=>o.cliente))].forEach(c=>{
+let op=document.createElement("option");
+op.textContent=c;
+select.appendChild(op);
+});
+}
+
+function texto(){
+let r=calcular();
+return `LS ORÇAMENTOS PRO v8
+
+Cliente: ${clienteEl.value}
+Serviço: ${servicoEl.value}
+
+Custo: R$ ${r.total.toFixed(2)}
+Preço: R$ ${r.final.toFixed(2)}`;
+}
+
+function copiar(){navigator.clipboard.writeText(texto());}
+function whats(){window.open("https://wa.me/?text="+encodeURIComponent(texto()));}
+
+function toggle(){
+let t=document.getElementById("tab");
+t.style.display=t.style.display==="none"?"block":"none";
+}
+
+document.querySelectorAll("input,select").forEach(e=>{
+e.addEventListener("input",calcular);
+});
+
+renderHistorico();
+atualizarClientes();
+calcular();
+
+</script>
+
+</body>
+</html>

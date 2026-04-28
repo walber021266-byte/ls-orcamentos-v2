@@ -1,0 +1,8 @@
+{
+  "name": "LS Orçamentos",
+  "short_name": "LS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb"
+}
